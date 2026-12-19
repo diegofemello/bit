@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/project-bit.svg" width="100%" alt="Bit: comunidade no WhatsApp com PWA de jogos. 1 milhão de lançamentos na economia, 320 mil itens colecionados, mais de mil usuários ativos, 367 comandos, 63 grupos, 6 mil commits." />
+<img src="assets/project-bit.svg" width="100%" alt="Bit: comunidade no WhatsApp com PWA de jogos. 1 milhão de lançamentos na economia, 324 mil itens colecionados, mais de mil usuários ativos, 367 comandos, 49 grupos, 6 mil commits." />
 
 </div>
 
@@ -15,23 +15,23 @@ Eu criei e opero o Bit sozinho. Este repositório conta como ele é construído.
 | | |
 |---|---|
 | **1 milhão** | lançamentos na economia virtual |
-| **320 mil** | itens colecionados |
+| **324 mil** | itens colecionados |
 | **+1 mil** | usuários ativos |
 | **367** | comandos no ar |
-| **63** | grupos de WhatsApp |
+| **49** | grupos de WhatsApp |
 | **4.288** | sugestões da comunidade (desde junho de 2025) |
 | **6 mil** | commits nos quatro serviços |
 | **4,3 mil** | arquivos de teste |
 
 ## Arquitetura
 
-<img src="assets/bit-3d.svg" width="100%" alt="Arquitetura do Bit em 3D: WhatsApp e Discord entram pelo gateway, passam pelo RabbitMQ até a API NestJS, que usa MongoDB, gera imagens no serviço de media e atualiza o PWA." />
+<img src="assets/bit-3d.svg" width="100%" alt="Arquitetura do Bit em 3D: WhatsApp e Discord entram pelo gateway, que entrega cada mensagem direto à API NestJS. A API usa MongoDB, pede imagens ao serviço de media, atualiza o PWA ao vivo e manda as respostas de volta ao gateway por filas do RabbitMQ." />
 
 Uma mensagem no grupo atravessa quatro serviços:
 
 | Serviço | O que faz | Pilha |
 |---|---|---|
-| **gateway** | Mantém as sessões do WhatsApp e do Discord e publica cada mensagem como evento | NestJS, Baileys, RabbitMQ |
+| **gateway** | Mantém as sessões do WhatsApp e do Discord, entrega cada mensagem à API e executa o que a API manda de volta pelo RabbitMQ | NestJS, Baileys, RabbitMQ |
 | **API** | Domínio, economia, jogos e os 367 comandos do bot; atende o site por REST e WebSocket | NestJS 12, MongoDB |
 | **media** | Gera as imagens que o bot manda (cards, rankings, perfis) | NestJS, node-canvas |
 | **PWA** | O site: jogos, coleção, loja, leilões, raids e perfil | Angular 22 zoneless, Ionic |
@@ -45,7 +45,7 @@ Para operar, uso um agente com mais de 150 ferramentas sobre a API (MCP), com pe
 O que mais cuido no Bit não aparece para o membro:
 
 - **Arquitetura.** Camadas que só importam para baixo, com uma catraca que barra qualquer import novo na direção errada. Os quatro repositórios estão com zero ciclo de import, e outra catraca impede que volte a ter.
-- **Resiliência.** Filas duráveis no RabbitMQ, fila de mensagens mortas com reprocessamento e trava durável nos prêmios, para que um clique duplo ou uma queda no meio não pague duas vezes. A economia é um razão imutável: saldo nenhum muda sem um lançamento que explique.
+- **Resiliência.** Filas duráveis no RabbitMQ, fila de mensagens mortas com reprocessamento e trava durável nos prêmios, para que um clique duplo ou uma queda no meio não pague duas vezes. A economia tem um livro-razão imutável: cada lançamento guarda o valor, o motivo e a origem, e nenhum é apagado.
 - **Observabilidade.** Os quatro serviços mandam telemetria para o Application Insights. Todo log de aviso ou erro diz o que falhou, onde (comando, grupo, usuário pseudonimizado) e por quê, sem precisar abrir o código.
 - **CI/CD.** Deploy automatizado, sempre o backend antes do site. Os testes que rodam numa mudança são calculados pelo grafo de dependências, inclusive entre repositórios.
 - **Performance.** Listagens paginadas no servidor, jogos desenhados em canvas e um PWA sem Zone.js.
