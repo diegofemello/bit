@@ -79,6 +79,6 @@ O Bit é um produto vivo, com comunidade e economia própria. O código fica fec
 
 <div align="center">
 
-Diego Mello · [LinkedIn](https://www.linkedin.com/in/diegofemello/) · [GitHub](https://github.com/diegofemello)
+Diego Mello · [diegomello.me](https://diegomello.me) · [LinkedIn](https://www.linkedin.com/in/diegofemello/) · [GitHub](https://github.com/diegofemello)
 
 </div>
