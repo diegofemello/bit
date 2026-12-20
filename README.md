@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/project-bit.svg" width="100%" alt="Bit: comunidade no WhatsApp com PWA de jogos. 1 milhão de lançamentos na economia, 324 mil itens colecionados, mais de mil usuários ativos, 367 comandos, 49 grupos, 6 mil commits." />
+<img src="assets/project-bit.svg" width="100%" alt="Bit: comunidade no WhatsApp com PWA de jogos. 1 milhão de lançamentos na economia, 324 mil itens colecionados, mais de mil usuários ativos, 410 comandos, 49 grupos, 6 mil commits." />
 
 </div>
 
@@ -17,7 +17,7 @@ Eu criei e opero o Bit sozinho. Este repositório conta como ele é construído.
 | **1 milhão** | lançamentos na economia virtual |
 | **324 mil** | itens colecionados |
 | **+1 mil** | usuários ativos |
-| **367** | comandos no ar |
+| **410** | comandos no ar |
 | **49** | grupos de WhatsApp |
 | **4.288** | sugestões da comunidade (desde junho de 2025) |
 | **6 mil** | commits nos quatro serviços |
@@ -32,7 +32,7 @@ Uma mensagem no grupo atravessa quatro serviços:
 | Serviço | O que faz | Pilha |
 |---|---|---|
 | **gateway** | Mantém as sessões do WhatsApp e do Discord, entrega cada mensagem à API e executa o que a API manda de volta pelo RabbitMQ | NestJS, Baileys, RabbitMQ |
-| **API** | Domínio, economia, jogos e os 367 comandos do bot; atende o site por REST e WebSocket | NestJS 12, MongoDB |
+| **API** | Domínio, economia, jogos e os 410 comandos do bot; atende o site por REST e WebSocket | NestJS 12, MongoDB |
 | **media** | Gera as imagens que o bot manda (cards, rankings, perfis) | NestJS, node-canvas |
 | **PWA** | O site: jogos, coleção, loja, leilões, raids e perfil | Angular 22 zoneless, Ionic |
 
